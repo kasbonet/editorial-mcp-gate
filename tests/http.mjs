@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { Client as LegacyClient } from '@modelcontextprotocol/sdk/client/index.js';
@@ -217,15 +219,15 @@ assert.equal(revoke.includes('notice-success'), true, 'Admin revokes the active 
 assert.equal((await rpc('ping', {}, low)).status, 401);
 
 const throttleToken = await createToken('Quota fixture', fixture.subscriber, ['wp_site_info']);
-let limited = false;
-for (let index = 0; index < 70; index++) {
-    response = await rpc('ping', {}, throttleToken);
-    if (response.status === 429) {
-        assert.match(response.headers.get('Retry-After'), /^\d+$/);
-        limited = true;
-        break;
-    }
-    assert.equal(response.status, 200);
+execFileSync('php', [
+    fileURLToPath(new URL('./provision.php', import.meta.url)),
+    fixtureDir + '/wordpress', 'quota', throttleToken.split('_')[1]
+], { stdio: 'inherit' });
+const burst = await Promise.all(Array.from({ length: 5 }, () => rpc('ping', {}, throttleToken)));
+assert.ok(burst.some(result => result.status === 200), 'Quota permits requests that fit');
+assert.ok(burst.some(result => result.status === 429), 'The HTTP endpoint enforces the connection quota');
+for (const result of burst.filter(result => result.status === 429)) {
+    assert.match(result.headers.get('Retry-After'), /^\d+$/);
 }
-assert.ok(limited, 'The HTTP endpoint enforces the request quota');
+assert.equal((await rpc('ping', {}, fixture.negativeToken)).status, 200);
 console.log('PASS: WordPress admin, modern and legacy SDKs, content and approvals, write scopes, capabilities, revocation and rate limiting' + (fixture.second ? ', Multisite isolation' : ''));

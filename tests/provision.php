@@ -69,6 +69,25 @@ if (!isset($argv[2])) {
 $_SERVER['HTTP_HOST'] = parse_url($url, PHP_URL_HOST) . ':' . parse_url($url, PHP_URL_PORT);
 $_SERVER['REQUEST_URI'] = '/';
 require $root . '/wp-load.php';
+if ($argv[2] === 'quota') {
+    // Preload only the final two slots, on both sides of the next minute boundary.
+    // The test checks that real HTTP requests consume those slots and then return 429.
+    $connectionId = (int) $argv[3];
+    if (!\EditorialMCPGate\Store::connection($connectionId)) {
+        throw new RuntimeException('Fixture quota connection is missing');
+    }
+    $now = intdiv(time(), MINUTE_IN_SECONDS) * MINUTE_IN_SECONDS;
+    $key = hash_hmac('sha256', 'connection:' . $connectionId, wp_salt('nonce'));
+    foreach ([$now, $now + MINUTE_IN_SECONDS] as $window) {
+        $inserted = $wpdb->insert(\EditorialMCPGate\Store::table('limits'), [
+            'bucket_key' => $key, 'window_start' => $window, 'hits' => 58
+        ]);
+        if ($inserted !== 1) {
+            throw new RuntimeException('Could not seed the quota fixture');
+        }
+    }
+    exit;
+}
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 $active = activate_plugin('editorial-mcp-gate/editorial-mcp-gate.php', '', $network);
 if (is_wp_error($active)) {
