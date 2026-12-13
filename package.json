@@ -1,0 +1,9 @@
+{
+  "name": "editorial-mcp-gate-test",
+  "private": true,
+  "scripts": { "test": "node tests/http.mjs" },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

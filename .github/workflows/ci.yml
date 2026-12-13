@@ -1,0 +1,82 @@
+name: Continuous integration
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer validate --strict && composer lint && composer test
+      - run: composer audit --locked
+      - run: npm ci --ignore-scripts && npm audit
+      - run: bash scripts/package.sh && unzip -t dist/*.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: editorial-mcp-gate-zip
+          path: dist/*
+
+  wordpress:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { wordpress: '6.9.4', php: '8.2', multisite: '0' }
+          - { wordpress: '7.2', php: '8.3', multisite: '0' }
+          - { wordpress: '7.2', php: '8.4', multisite: '1' }
+    services:
+      db:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: fixture-only
+          MYSQL_ROOT_HOST: "%"
+          MYSQL_DATABASE: editorial_test
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, curl, mbstring
+          coverage: none
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: |
+          curl --fail --silent --show-error --location --retry 3 "https://wordpress.org/wordpress-${WP_VERSION}.zip" -o "$RUNNER_TEMP/wordpress.zip"
+          if [[ "$EMG_TEST_MULTISITE" == '1' ]]; then
+            curl --fail --silent --show-error --location --retry 3 "https://downloads.wordpress.org/translation/core/${WP_VERSION}/fa_IR.zip" -o "$RUNNER_TEMP/fa_IR.zip"
+            export EMG_TEST_LOCALE=fa_IR EMG_FA_LANGUAGE_ZIP="$RUNNER_TEMP/fa_IR.zip"
+          fi
+          bash scripts/package.sh
+          export EMG_PLUGIN_ZIP="$(find "$PWD/dist" -name "*.zip" -type f -print)"
+          export EMG_WORDPRESS_ZIP="$RUNNER_TEMP/wordpress.zip"
+          bash scripts/test-wordpress.sh
+        env:
+          WP_VERSION: ${{ matrix.wordpress }}
+          EMG_TEST_MULTISITE: ${{ matrix.multisite }}
+          EMG_TEST_URL: http://127.0.0.1:8914
+          EMG_DB_NAME: editorial_test
+          EMG_DB_USER: root
+          EMG_DB_PASSWORD: fixture-only
+          EMG_DB_HOST: 127.0.0.1:${{ job.services.db.ports[3306] }}

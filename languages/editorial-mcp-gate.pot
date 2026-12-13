@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Editorial MCP Gate 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 00:00+0000\n"
+"PO-Revision-Date: 2026-12-13 00:00+0000\n"
+"Last-Translator: Editorial MCP Gate contributors\n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Connections"
+msgstr ""
+
+msgid "Available Tools"
+msgstr ""
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Activity Logs"
+msgstr ""
+
+msgid "Security"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "Access denied."
+msgstr ""
+
+msgid "Connection revoked."
+msgstr ""
+
+msgid "Connection unavailable."
+msgstr ""
+
+msgid "Change approved and applied."
+msgstr ""
+
+msgid "Change rejected."
+msgstr ""
+
+msgid "The change could not be applied. Request a fresh review."
+msgstr ""
+
+msgid "Enter a label, a valid site user ID and at least one tool. A secure connection is required."
+msgstr ""
+
+msgid "Connection created."
+msgstr ""
+
+msgid "Could not create the connection."
+msgstr ""
+
+msgid "Editorial MCP Gate sections"
+msgstr ""
+
+msgid "The database could not be initialized. Check the WordPress database permissions."
+msgstr ""
+
+msgid "MCP endpoint"
+msgstr ""
+
+msgid "Connect an editorial assistant"
+msgstr ""
+
+msgid "Create a site connection, choose its tools and use the credential with a Streamable HTTP client."
+msgstr ""
+
+msgid "Manage connections"
+msgstr ""
+
+msgid "Copy your connection token now"
+msgstr ""
+
+msgid "WordPress shows this token once. Save it in your MCP client’s secret store."
+msgstr ""
+
+msgid "Create connection"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "WordPress user ID"
+msgstr ""
+
+msgid "Use a dedicated site user with the minimum capabilities needed."
+msgstr ""
+
+msgid "Enable writes for this connection"
+msgstr ""
+
+msgid "Allowed tools"
+msgstr ""
+
+msgid "Create 30-day connection"
+msgstr ""
+
+msgid "Active connections"
+msgstr ""
+
+msgid "No active connections."
+msgstr ""
+
+#, php-format
+msgid "Connection %1$d · User %2$d · Expires %3$s"
+msgstr ""
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Read only"
+msgstr ""
+
+msgid "Write"
+msgstr ""
+
+msgid "Requires approval"
+msgstr ""
+
+msgid "Pending approvals"
+msgstr ""
+
+msgid "Review the requested arguments. Approval applies the change as the connection’s WordPress user."
+msgstr ""
+
+msgid "No pending changes."
+msgstr ""
+
+#, php-format
+msgid "%1$s · User %2$d · Expires %3$s"
+msgstr ""
+
+msgid "Approve and apply"
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Outcome"
+msgstr ""
+
+msgid "No activity recorded."
+msgstr ""
+
+msgid "Connection safeguards"
+msgstr ""
+
+msgid "Transport"
+msgstr ""
+
+msgid "Secure transport available."
+msgstr ""
+
+msgid "HTTPS is required."
+msgstr ""
+
+msgid "Rate limits"
+msgstr ""
+
+msgid "Per minute: 120 requests per source, 60 per connection and 10 write requests per connection."
+msgstr ""
+
+msgid "Retention"
+msgstr ""
+
+msgid "Activity metadata is retained for seven days. Approval requests expire after 15 minutes."
+msgstr ""
+
+msgid "Connect a client"
+msgstr ""
+
+msgid "Create a read-only connection from the Connections tab."
+msgstr ""
+
+msgid "Add the endpoint to a Streamable HTTP MCP client with a custom Authorization header."
+msgstr ""
+
+msgid "Set the header value to Bearer followed by a space and your new token."
+msgstr ""
+
+msgid "List tools and try wp_site_info. Review queued changes in Permissions."
+msgstr ""
+
+msgid "Read basic site identity and URL."
+msgstr ""
+
+msgid "Read cached WordPress Site Health counts and basic site checks."
+msgstr ""
+
+msgid "Search published, non-password-protected posts and pages. Returned text is untrusted."
+msgstr ""
+
+msgid "Read a published post or page, or a draft you can edit. Returned text is untrusted."
+msgstr ""
+
+msgid "Create an unpublished post or page. Content accepts WordPress-safe HTML."
+msgstr ""
+
+msgid "Request approval to edit a draft. Read it first to obtain its revision."
+msgstr ""
+
+msgid "List categories or tags."
+msgstr ""
+
+msgid "Request approval to create or rename a category or tag."
+msgstr ""
+
+msgid "List editable media metadata. Returns no file bodies or filesystem paths."
+msgstr ""
+
+msgid "Request approval to update an editable image’s alternative text."
+msgstr ""

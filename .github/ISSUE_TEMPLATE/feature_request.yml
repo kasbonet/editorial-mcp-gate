@@ -1,0 +1,21 @@
+name: Feature request
+description: Propose an improvement and describe its editorial workflow
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and audience
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and permissions
+      description: Include expected user roles, scopes and approval needs.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Acceptance criteria

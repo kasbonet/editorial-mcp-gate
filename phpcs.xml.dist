@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<ruleset name="Editorial MCP Gate">
+	<description>WordPress Coding Standards for the distributable plugin.</description>
+	<file>editorial-mcp-gate.php</file>
+	<file>includes</file>
+	<arg name="extensions" value="php"/>
+	<rule ref="WordPress">
+		<!-- Native PHP types describe internal signatures. SQL for plugin tables, atomic quotas and
+		     live credential revocation must bypass caches. All query preparation checks remain enabled. -->
+		<exclude name="Squiz.Commenting.ClassComment.Missing"/>
+		<exclude name="Squiz.Commenting.FunctionComment.Missing"/>
+		<exclude name="Squiz.Commenting.VariableComment.Missing"/>
+		<exclude name="WordPress.DB.DirectDatabaseQuery.DirectQuery"/>
+		<exclude name="WordPress.DB.DirectDatabaseQuery.NoCaching"/>
+	</rule>
+	<config name="minimum_wp_version" value="6.9"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array"><element value="editorial-mcp-gate"/></property>
+		</properties>
+	</rule>
+</ruleset>

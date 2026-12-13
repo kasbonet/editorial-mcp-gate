@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Editorial MCP Gate 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 00:00+0000\n"
+"PO-Revision-Date: 2026-12-13 00:00+0000\n"
+"Last-Translator: Editorial MCP Gate contributors\n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Dashboard"
+msgstr "پیشخوان"
+
+msgid "Connections"
+msgstr "اتصال‌ها"
+
+msgid "Available Tools"
+msgstr "ابزارهای موجود"
+
+msgid "Permissions"
+msgstr "مجوزها"
+
+msgid "Activity Logs"
+msgstr "گزارش فعالیت"
+
+msgid "Security"
+msgstr "امنیت"
+
+msgid "Documentation"
+msgstr "مستندات"
+
+msgid "Access denied."
+msgstr "دسترسی رد شد."
+
+msgid "Connection revoked."
+msgstr "اتصال لغو شد."
+
+msgid "Connection unavailable."
+msgstr "اتصال در دسترس نیست."
+
+msgid "Change approved and applied."
+msgstr "تغییر تأیید و اعمال شد."
+
+msgid "Change rejected."
+msgstr "تغییر رد شد."
+
+msgid "The change could not be applied. Request a fresh review."
+msgstr "تغییر اعمال نشد. درخواست بررسی تازه‌ای ثبت کنید."
+
+msgid "Enter a label, a valid site user ID and at least one tool. A secure connection is required."
+msgstr "یک نام، شناسهٔ معتبر کاربر سایت و دست‌کم یک ابزار وارد کنید. اتصال امن الزامی است."
+
+msgid "Connection created."
+msgstr "اتصال ساخته شد."
+
+msgid "Could not create the connection."
+msgstr "ساخت اتصال انجام نشد."
+
+msgid "Editorial MCP Gate sections"
+msgstr "بخش‌های Editorial MCP Gate"
+
+msgid "The database could not be initialized. Check the WordPress database permissions."
+msgstr "جدول‌های پایگاه داده آماده نشدند. مجوزهای پایگاه دادهٔ وردپرس را بررسی کنید."
+
+msgid "MCP endpoint"
+msgstr "نشانی MCP"
+
+msgid "Connect an editorial assistant"
+msgstr "اتصال دستیار تولید محتوا"
+
+msgid "Create a site connection, choose its tools and use the credential with a Streamable HTTP client."
+msgstr "یک اتصال برای سایت بسازید، ابزارهای آن را انتخاب کنید و توکن را در کلاینت Streamable HTTP وارد کنید."
+
+msgid "Manage connections"
+msgstr "مدیریت اتصال‌ها"
+
+msgid "Copy your connection token now"
+msgstr "توکن اتصال را اکنون کپی کنید"
+
+msgid "WordPress shows this token once. Save it in your MCP client’s secret store."
+msgstr "وردپرس این توکن را فقط یک بار نشان می‌دهد. آن را در محل امن نگهداری اطلاعات ورود کلاینت MCP ذخیره کنید."
+
+msgid "Create connection"
+msgstr "ساخت اتصال"
+
+msgid "Label"
+msgstr "نام اتصال"
+
+msgid "WordPress user ID"
+msgstr "شناسهٔ کاربر وردپرس"
+
+msgid "Use a dedicated site user with the minimum capabilities needed."
+msgstr "از یک کاربر اختصاصی با حداقل دسترسی لازم استفاده کنید."
+
+msgid "Enable writes for this connection"
+msgstr "اجازهٔ نوشتن برای این اتصال"
+
+msgid "Allowed tools"
+msgstr "ابزارهای مجاز"
+
+msgid "Create 30-day connection"
+msgstr "ساخت اتصال ۳۰ روزه"
+
+msgid "Active connections"
+msgstr "اتصال‌های فعال"
+
+msgid "No active connections."
+msgstr "اتصال فعالی وجود ندارد."
+
+#, php-format
+msgid "Connection %1$d · User %2$d · Expires %3$s"
+msgstr "اتصال %1$d · کاربر %2$d · انقضا %3$s"
+
+msgid "Revoke"
+msgstr "لغو اتصال"
+
+msgid "Read only"
+msgstr "فقط خواندنی"
+
+msgid "Write"
+msgstr "نوشتن"
+
+msgid "Requires approval"
+msgstr "نیازمند تأیید"
+
+msgid "Pending approvals"
+msgstr "درخواست‌های در انتظار تأیید"
+
+msgid "Review the requested arguments. Approval applies the change as the connection’s WordPress user."
+msgstr "جزئیات درخواست را بررسی کنید. تغییر تأییدشده با دسترسی‌های کاربر وردپرسِ اتصال اعمال می‌شود."
+
+msgid "No pending changes."
+msgstr "تغییری در انتظار تأیید نیست."
+
+#, php-format
+msgid "%1$s · User %2$d · Expires %3$s"
+msgstr "%1$s · کاربر %2$d · انقضا %3$s"
+
+msgid "Approve and apply"
+msgstr "تأیید و اعمال"
+
+msgid "Reject"
+msgstr "رد درخواست"
+
+msgid "Recent activity"
+msgstr "فعالیت‌های اخیر"
+
+msgid "Time"
+msgstr "زمان"
+
+msgid "Connection"
+msgstr "اتصال"
+
+msgid "User"
+msgstr "کاربر"
+
+msgid "Event"
+msgstr "رویداد"
+
+msgid "Outcome"
+msgstr "نتیجه"
+
+msgid "No activity recorded."
+msgstr "فعالیتی ثبت نشده است."
+
+msgid "Connection safeguards"
+msgstr "محافظت از اتصال"
+
+msgid "Transport"
+msgstr "شیوهٔ ارتباط"
+
+msgid "Secure transport available."
+msgstr "ارتباط امن در دسترس است."
+
+msgid "HTTPS is required."
+msgstr "ارتباط HTTPS الزامی است."
+
+msgid "Rate limits"
+msgstr "محدودیت درخواست‌ها"
+
+msgid "Per minute: 120 requests per source, 60 per connection and 10 write requests per connection."
+msgstr "در هر دقیقه، ۱۲۰ درخواست از هر مبدأ، ۶۰ درخواست برای هر اتصال و ۱۰ درخواست نوشتن برای هر اتصال مجاز است."
+
+msgid "Retention"
+msgstr "مدت نگهداری"
+
+msgid "Activity metadata is retained for seven days. Approval requests expire after 15 minutes."
+msgstr "اطلاعات فعالیت‌ها هفت روز نگهداری می‌شود. درخواست تأیید پس از ۱۵ دقیقه منقضی می‌شود."
+
+msgid "Connect a client"
+msgstr "اتصال کلاینت"
+
+msgid "Create a read-only connection from the Connections tab."
+msgstr "در بخش اتصال‌ها یک اتصال فقط خواندنی بسازید."
+
+msgid "Add the endpoint to a Streamable HTTP MCP client with a custom Authorization header."
+msgstr "نشانی MCP را در یک کلاینت Streamable HTTP که سربرگ سفارشی Authorization می‌پذیرد وارد کنید."
+
+msgid "Set the header value to Bearer followed by a space and your new token."
+msgstr "مقدار سربرگ را با Bearer، یک فاصله و سپس توکن تکمیل کنید."
+
+msgid "List tools and try wp_site_info. Review queued changes in Permissions."
+msgstr "فهرست ابزارها را بگیرید و wp_site_info را امتحان کنید. تغییرات در صف را در بخش مجوزها بررسی کنید."
+
+msgid "Read basic site identity and URL."
+msgstr "خواندن نام و نشانی سایت."
+
+msgid "Read cached WordPress Site Health counts and basic site checks."
+msgstr "خواندن تعداد نتایج ذخیره‌شدهٔ سلامت سایت وردپرس و بررسی‌های پایه."
+
+msgid "Search published, non-password-protected posts and pages. Returned text is untrusted."
+msgstr "جستجوی نوشته‌ها و برگه‌های منتشرشده و بدون رمز. متن نتایج دادهٔ نامطمئن است."
+
+msgid "Read a published post or page, or a draft you can edit. Returned text is untrusted."
+msgstr "خواندن نوشته یا برگهٔ منتشرشده، یا پیش‌نویسی که اجازهٔ ویرایش آن را دارید. متن خروجی دادهٔ نامطمئن است."
+
+msgid "Create an unpublished post or page. Content accepts WordPress-safe HTML."
+msgstr "ساخت پیش‌نویس نوشته یا برگه با HTML مجاز وردپرس."
+
+msgid "Request approval to edit a draft. Read it first to obtain its revision."
+msgstr "درخواست تأیید برای ویرایش پیش‌نویس. ابتدا پیش‌نویس را بخوانید تا شناسهٔ نسخه را بگیرید."
+
+msgid "List categories or tags."
+msgstr "فهرست دسته‌ها یا برچسب‌ها."
+
+msgid "Request approval to create or rename a category or tag."
+msgstr "درخواست تأیید برای ساخت دسته یا برچسب یا تغییر نام آن."
+
+msgid "List editable media metadata. Returns no file bodies or filesystem paths."
+msgstr "فهرست اطلاعات رسانه‌های قابل ویرایش. محتوای فایل و مسیر ذخیره در خروجی نمایش داده نمی‌شود."
+
+msgid "Request approval to update an editable image’s alternative text."
+msgstr "درخواست تأیید برای تغییر متن جایگزین تصویر قابل ویرایش."

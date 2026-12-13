@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible plugin defect
+title: "[Bug] "
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Use synthetic data. Report security issues through private vulnerability reporting.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions and environment
+      description: Include plugin, WordPress, PHP, MCP revision, WordPress role and whether this is Multisite.
+    validations:
+      required: true
